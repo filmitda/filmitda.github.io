@@ -52,7 +52,7 @@ header nav .in-door{background:#000;color:#fff;padding:9px 16px;font-weight:700}
 <header><div class="in">
   <a class="logo" href="#home">필름잇다</a>
   <nav aria-label="주 메뉴">
-    <a href="#works">작품</a><a href="#perks">하면 좋은 점</a><a href="#vlog">유튜버 카메라</a><a href="#parts">하는 일</a><a href="#apply">지원</a>
+    <a href="#works">작품</a><a href="#perks">하면 좋은 점</a><a href="#vlog">유튜버 카메라</a><a href="#parts">하는 일</a><a href="#teacher">지도교사</a><a href="#apply">지원</a>
     <a class="in-door" href="#crew" id="door">기능반 입구</a>
   </nav>
 </div></header>
@@ -104,7 +104,7 @@ header nav .in-door{background:#000;color:#fff;padding:9px 16px;font-weight:700}
 .list b{font:400 clamp(21px,2.3vw,28px)/1.2 var(--d)}
 .list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .list span{color:var(--soft)}
-.aw{justify-self:start;background:var(--orange);color:#000!important;font-weight:700;padding:1px 10px}
+.aw{font-style:normal;justify-self:start;background:var(--orange);color:#000!important;font-weight:700;padding:1px 10px}
 @media(max-width:760px){.wgrid{grid-template-columns:1fr}.wgrid .two{grid-template-rows:auto}.wgrid .two img{flex:none;height:auto;aspect-ratio:16/9}.list a{grid-template-columns:minmax(0,1fr) auto}.list b{grid-column:1/-1}.list span:last-child{justify-self:end}}
 </style>
 <section class="band" id="works"><div class="in">
@@ -112,8 +112,8 @@ header nav .in-door{background:#000;color:#fff;padding:9px 16px;font-weight:700}
   <div class="wgrid">
     <a class="p" href="#w-sound"><img src="img/sound-poster.jpg" alt="단편영화 〈소리를 삼키는 아이〉 포스터" width="1000" height="1414"></a>
     <div class="two">
-      <a href="#w-mask"><img src="img/mask.jpg" alt="흰 가면을 쓴 학생이 휴대폰을 보고 있는 〈가면〉의 한 장면" width="1400" height="788"><span>가면<i>광고, 특선</i></span></a>
-      <a href="#w-frame"><img src="img/frame.jpg" alt="빠르게 지나가는 친구들 사이에 혼자 앉아 있는 학생, 〈내일을 만드는 프레임〉의 한 장면" width="1300" height="729"><span>내일을 만드는 프레임<i>숏폼, 본선</i></span></a>
+      <a href="#w-mask"><img src="img/mask.jpg" alt="흰 가면을 쓴 학생이 휴대폰을 보고 있는 〈가면〉의 한 장면" width="1400" height="788"><span>가면<i>광고</i> <em class="aw">특선 수상</em></span></a>
+      <a href="#w-frame"><img src="img/frame.jpg" alt="빠르게 지나가는 친구들 사이에 혼자 앉아 있는 학생, 〈내일을 만드는 프레임〉의 한 장면" width="1300" height="729"><span>내일을 만드는 프레임<i>숏폼</i> <em class="aw">은상 수상</em></span></a>
     </div>
   </div>
   <div class="stills" id="stills"></div>
@@ -245,6 +245,30 @@ header nav .in-door{background:#000;color:#fff;padding:9px 16px;font-weight:700}
 </div></section>
 
 <style>
+.tc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 64px;align-items:center}
+.tc img{aspect-ratio:4/5;object-fit:cover}
+.tc p{margin-top:16px;max-width:36em}
+.tc dl{margin:26px 0 28px;border-top:2px solid #000}
+.tc dl div{display:grid;grid-template-columns:7em 1fr;gap:2px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tc dt{font-weight:700}
+@media(max-width:820px){.tc{grid-template-columns:1fr}.tc img{aspect-ratio:1;object-position:50% 25%}}
+@media(max-width:520px){.tc dl div{grid-template-columns:1fr}}
+</style>
+<section class="band" id="teacher"><div class="in tc">
+  <img src="img/teacher.jpg" alt="푸른 조명 앞에서 카메라를 들고 정면을 겨눈 조건휘 지도교사" width="800" height="1000" loading="lazy">
+  <div>
+    <h2>지도교사 조건휘</h2>
+    <p>편집, 촬영, 색보정(DI), DIT를 전문으로 하는 영상제작자입니다. 경민IT고등학교 디지털미디어과를 졸업하고 대진대학교에서 영화영상을 전공한 뒤, 모교에서 필름잇다를 지도합니다.</p>
+    <dl>
+      <div><dt>촬영 현장</dt><dd>넷플릭스 〈솔로지옥 2〉와 〈19/20〉 DIT팀에서 촬영 원본을 백업하고, 편집에 쓸 영상을 만들었습니다.</dd></div>
+      <div><dt>만든 영상</dt><dd>2019년부터 단편영화를 만들고 있습니다. 뮤직비디오, 다큐멘터리, 교육 영상과 홍보 영상도 작업했습니다.</dd></div>
+      <div><dt>지도한 팀</dt><dd>2023년 송파 영화제 우수상, 서울어린이창작영화제 우수상</dd></div>
+    </dl>
+    <a class="btn" href="https://complete-fernleaf-1c1.notion.site/d03b3628784f47289e33eb38f4bd345e">포트폴리오 보기</a>
+  </div>
+</div></section>
+
+<style>
 #apply{background:var(--orange)}
 .ap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 72px;margin-top:32px}
 .steps li{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;padding:18px 0;border-top:2px solid #000}
@@ -362,7 +386,6 @@ footer p{font-size:15px;line-height:1.6}
 </style>
 <footer><div class="in">
   <p><b>필름잇다</b>경민IT고등학교 의료콘텐츠과 영상제작 기능반</p>
-  <p>사진과 영상은 동의를 받아 실었습니다. 내리고 싶은 자료가 있으면 지도교사에게 알려 주세요.</p>
 </div></footer>
 
 <script>
@@ -376,22 +399,22 @@ const W=[
  {id:'rec',t:'REC',k:'숏폼',len:'29초',c:'전국 고교생 숏폼 영상 기술대회',r:'특선',img:'rec',v:D+'1Ob133w7VN13bYh-SYNwMyyUOPolwZIfl/view',cr:[['연출','오정후'],['편집','김현우'],['출연','김현우','안가은']]},
  {id:'focus',t:'Focus On',k:'숏폼',len:'30초',c:'전국 고교생 숏폼 영상 기술대회',r:'장려상',img:'focus',v:D+'1snuo-l52Lk_-RTSi9k8SqovuY2f7MH0L/view',cr:[['연출','김현성'],['기획','김동해'],['음향','박소율'],['편집','김동해'],['출연','한채민']]},
  {id:'want',t:'내가 하고 싶은 것은',k:'숏폼',c:'전국 고교생 숏폼 영상 기술대회',r:'장려상',img:'book',v:D+'1QYya-3bhFJUnTVoRL57zoUZmQ25et9zj/view',cr:[['연출','이태민'],['편집','이태민'],['출연','이태민']]},
- {id:'frame',top:1,t:'내일을 만드는 프레임',k:'숏폼',len:'30초',c:'전국 고교생 숏폼 영상 기술대회',r:'본선',img:'frame',v:D+'1fF3ozBfi9jjDrrwx8RC75xu4Ub_p6GKr/view',cr:[['연출','채희원'],['촬영','이민서'],['편집','조준수'],['함께 만든 사람','황정현']]},
+ {id:'frame',top:1,t:'내일을 만드는 프레임',k:'숏폼',len:'30초',c:'전국 고교생 숏폼 영상 기술대회',r:'은상',img:'frame',v:D+'1fF3ozBfi9jjDrrwx8RC75xu4Ub_p6GKr/view',cr:[['연출','채희원'],['촬영','이민서'],['편집','조준수'],['함께 만든 사람','황정현']]},
  {id:'sound',top:1,t:'소리를 삼키는 아이',k:'단편영화',c:'대한민국청소년미디어대전',r:'출품',img:'sound-poster',po:1,cr:[['연출','오정후'],['조연출','이효린'],['촬영','이정민'],['촬영 보조','이민서'],['조명','김현성','최웅현'],['음향','채희원'],['음향 보조','박소율'],['편집','임유정'],['출연','김현우','김현성','문현민']]},
  {id:'palette',t:'팔레트',k:'공익광고',c:'대한민국청소년미디어대전',r:'출품',img:'palette',v:D+'1wSL9pfVCAxJgzDDsk2TCfFw04pESgdKs/view',cr:[['편집','조준수'],['함께 만든 사람','이도희']]},
  {id:'words',t:'노이즈',k:'공익광고',len:'1분',c:'대한민국청소년미디어대전',r:'출품',img:'words',cr:[['연출','한채민'],['기획','김동해'],['촬영','이민서'],['음향','문현민'],['편집','김동해'],['출연','김동해']]},
  {id:'who',t:'당신은 누구시길래',k:'공익광고',len:'59초',c:'대한민국청소년미디어대전',r:'출품',img:'who',v:D+'1nxn12Eucze86Q_hHmSma7gMBSmgR9jr8/view',cr:[['연출','이효린'],['기획','이효린','이태민'],['편집','이태민'],['내레이션','이효린']]},
  {id:'fierce',t:'당신이 보낸 치열한 시간들',k:'공익광고',c:'대한민국청소년미디어대전',r:'출품',img:'fierce',cr:[['연출','안가은'],['음향','박소율'],['편집','김현우']]}
 ];
-const $=i=>document.getElementById(i),A=/금상|특선|장려상/;
+const $=i=>document.getElementById(i),A=/금상|은상|특선|장려상/;
 const P=[...new Set(W.flatMap(w=>w.cr.flatMap(c=>c.slice(1))))];
-const row=(w,x)=>`<a href="#w-${w.id}"><b>${w.t}</b><span>${x||w.k}</span><span${A.test(w.r)?' class="aw"':''}>${w.r}</span></a>`;
-$('stills').innerHTML=W.filter(w=>!w.top).map(w=>`<a href="#w-${w.id}"><img src="img/${w.img}.jpg" alt="〈${w.t}〉의 한 장면" width="1300" height="731"><b>${w.t}</b><p>${w.k}${A.test(w.r)?` <span class="aw">${w.r}</span>`:''}</p></a>`).join('');
+const row=(w,x)=>`<a href="#w-${w.id}"><b>${w.t}</b><span>${x||w.k}</span><span${A.test(w.r)?' class="aw"':''}>${w.r}${A.test(w.r)?' 수상':''}</span></a>`;
+$('stills').innerHTML=W.filter(w=>!w.top).map(w=>`<a href="#w-${w.id}"><img src="img/${w.img}.jpg" alt="〈${w.t}〉의 한 장면" width="1300" height="731"><b>${w.t}</b><p>${w.k}${A.test(w.r)?` <span class="aw">${w.r} 수상</span>`:''}</p></a>`).join('');
 document.querySelectorAll('.go>a').forEach(a=>a.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'));
 
 const work=w=>`<a class="back" href="#works">전체 작품으로</a><div class="dh${w.po?' po':''}">
  <img src="img/${w.img}.jpg" alt="〈${w.t}〉의 한 장면">
- <div><h1>${w.t}</h1><p class="r">${w.k}${w.len?', '+w.len:''}<br>${w.c} ${A.test(w.r)?`<span class="aw">${w.r}</span>`:w.r}</p>${w.v?`<a class="btn o see" href="${w.v}">영상 보기</a>`:''}
+ <div><h1>${w.t}</h1><p class="r">${w.k}${w.len?', '+w.len:''}<br>${w.c} ${A.test(w.r)?`<span class="aw">${w.r} 수상</span>`:w.r}</p>${w.v?`<a class="btn o see" href="${w.v}">영상 보기</a>`:''}
  ${w.cr.length?`<dl class="cr">${w.cr.map(c=>`<dt>${c[0]}</dt><dd>${c.slice(1).map(n=>`<a href="#p-${P.indexOf(n)+1}">${n}</a>`).join('')}</dd>`).join('')}</dl><p class="note">이름을 누르면 그 사람이 참여한 다른 작품이 나옵니다.</p>`:'<p class="note">크레딧을 모으는 중입니다.</p>'}
  </div></div>`;
 const person=n=>{const m=W.map(w=>[w,w.cr.filter(c=>c.slice(1).includes(n)).map(c=>c[0]==='함께 만든 사람'?'팀원':c[0]).join(', ')]).filter(x=>x[1]);
