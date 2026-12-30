@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영화 보는 날 | 필름잇다</title>
+<meta name="description" content="돌아가며 좋아하는 영화를 한 편씩 가져와 함께 봅니다. 입시 영화를 보는 날도 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="영화 보는 날">
+<meta property="og:description" content="돌아가며 좋아하는 영화를 한 편씩 가져와 함께 봅니다. 입시 영화를 보는 날도 있습니다.">
+<meta property="og:image" content="https://filmitda.github.io/img/share.jpg">
+<link rel="icon" href="/img/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="in">
+  <a class="logo" href="../">필름잇다</a>
+  <nav aria-label="주 메뉴"><a href="../join/">신입생</a><a href="../guide/">제작 가이드</a><a href="../movie/" aria-current="page">영화 보는 날</a><a class="door" href="../crew/">재학생</a></nav>
+</div></header>
+<style>
+.mh{background:#000;color:#fff;padding-block:clamp(36px,5vw,72px)}
+.mh .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 64px;align-items:end}
+.mh h1{font-size:clamp(52px,8.4vw,116px);line-height:1}
+.mh p{margin-top:16px;font-size:clamp(17px,1.5vw,20px);max-width:28em}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.when div{background:var(--sky);color:#000;padding:18px 20px 16px}
+.when b{display:block;font:400 clamp(30px,3.4vw,46px)/1.1 var(--d)}
+.when small{display:block;grid-column:1/-1;font-size:16px;padding-top:10px}
+.next{background:var(--orange)}
+.next .in{padding-block:clamp(36px,5vw,64px)}
+.next h2{font-size:clamp(40px,6.4vw,84px)}
+.next .m{font-weight:700;font-size:clamp(17px,1.5vw,20px);margin-bottom:10px}
+.next .d{margin-top:10px;font-size:18px}
+.next .y{margin-top:18px;max-width:34em;font-size:18px}
+.next ol{margin-top:24px;border-top:2px solid #000;max-width:46em}
+.next ol li{padding:12px 0;border-bottom:1px solid #0006}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:start}
+.two .l p{margin-top:16px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.form label{display:block;font-weight:700}.form .w{grid-column:1/-1}
+.form input,.form select,.form textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:2px solid #000;border-radius:0;background:#fff;font-weight:400;line-height:1.5}
+.form textarea{min-height:92px;resize:vertical}
+.form .btn{justify-self:start}
+.said{align-self:center;font-weight:500}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+.qs{border-top:2px solid #000}
+.qs li{display:grid;grid-template-columns:5.6em 1fr;gap:4px 20px;padding:18px 0;border-bottom:1px solid #0003}
+.qs b{font:400 26px/1.25 var(--d)}
+@media(max-width:560px){.qs li{grid-template-columns:1fr}}
+.past{margin-top:28px;border-top:2px solid #000}
+.past li{display:grid;grid-template-columns:9em 1fr auto;gap:4px 20px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.past b{font:400 clamp(21px,2.3vw,28px)/1.2 var(--d)}.past span{color:var(--soft)}
+@media(max-width:620px){.past li{grid-template-columns:1fr auto}.past b{grid-column:1/-1;grid-row:1}}
+@media(max-width:900px){.mh .in,.two{grid-template-columns:1fr}}
+</style>
+<main id="main">
+<section class="mh"><div class="in">
+  <div><h1>영화 보는 날</h1><p>좋아하는 영화를 돌아가며 한 편씩 가져와 함께 봅니다. 입시에 도움이 되는 영화를 골라 보는 날도 있습니다.</p></div>
+  <div class="when"><div><b>수요일</b>6교시 뒤</div><div><b>목요일</b>7교시 뒤</div><small>둘 중 어느 날인지는 단톡방에 알립니다.</small></div>
+</div></section>
+<section class="next"><div class="in" id="next">
+  <h2>다음 영화를 고르는 중입니다</h2>
+  <p class="y">정해지면 제목과 볼 포인트 세 가지를 이곳에 올립니다.</p>
+</div></section>
+<section class="band"><div class="in two">
+  <div class="l">
+    <h2>내 차례가 오면</h2>
+    <p>칸을 채우고 버튼을 누르면 소개 글이 복사됩니다. 단톡방에 그대로 붙여 넣으세요.</p>
+    <p>어려운 영화가 아니어도 됩니다. 왜 좋아하는지 말할 수 있으면 충분합니다. 청소년 관람불가 영화는 고를 수 없으니 등급을 먼저 확인합니다.</p>
+  </div>
+  <form class="form" id="f">
+    <label class="w">영화 제목<input name="title" required></label>
+    <label>감독<input name="director"></label>
+    <label>개봉 연도<input name="year" inputmode="numeric"></label>
+    <label>상영 시간(분)<input name="len" inputmode="numeric"></label>
+    <label>관람 등급<select name="rate" required><option value="">고르세요</option><option>전체 관람가</option><option>12세 이상 관람가</option><option>15세 이상 관람가</option></select></label>
+    <label class="w">왜 골랐나요?<textarea name="why" placeholder="처음 봤을 때 어느 장면에서 마음이 움직였나요?"></textarea></label>
+    <label class="w">볼 포인트 1<input name="p1" placeholder="예: 주인공이 처음 거짓말하는 순간의 카메라 거리"></label>
+    <label class="w">볼 포인트 2<input name="p2"></label>
+    <label class="w">볼 포인트 3<input name="p3"></label>
+    <button class="btn o" type="submit">소개 글 복사하기</button><span class="said" id="said" role="status"></span>
+  </form>
+</div></section>
+<section class="stripe band"><div class="in two">
+  <div class="l">
+    <h2>볼 때 하나씩 맡습니다</h2>
+    <p>전부 보려고 하면 놓칩니다. 자기 파트의 질문 하나만 들고 봅니다. 볼 기회가 한 번 더 있으면 다른 질문으로 봅니다.</p>
+  </div>
+  <ul class="qs">
+    <li><b>연출</b><span>주인공이 원하는 것은 무엇이고, 언제 처음 알 수 있나요?</span></li>
+    <li><b>촬영</b><span>카메라는 누구의 눈높이에 있나요? 높이가 달라지는 순간이 있나요?</span></li>
+    <li><b>조명</b><span>빛은 어디에서 오나요? 인물의 마음이 바뀔 때 빛도 바뀌나요?</span></li>
+    <li><b>음향</b><span>음악이 멈추는 곳은 어디인가요? 화면에 보이지 않는 소리가 있나요?</span></li>
+    <li><b>편집</b><span>가장 오래 이어지는 샷은 무엇인가요? 왜 자르지 않았을까요?</span></li>
+  </ul>
+</div></section>
+<section class="band"><div class="in two">
+  <div class="l">
+    <h2>입시 영화를 보는 날</h2>
+    <p>면접에서 묻는 방식으로 이야기합니다. 영화가 끝나면 메모 없이 한 사람씩 30초 안에 답합니다.</p>
+  </div>
+  <ul class="qs">
+    <li><b>한 문장</b><span>이 영화는 무엇에 관한 이야기인가요?</span></li>
+    <li><b>한 장면</b><span>가장 기억에 남는 장면은 무엇이고, 그 장면은 어떻게 찍혔나요?</span></li>
+    <li><b>다른 의견</b><span>감독의 선택 중에 동의하지 않는 것은 무엇인가요?</span></li>
+    <li><b>내 작품</b><span>다음에 내가 만들 작품에 가져가고 싶은 것은 무엇인가요?</span></li>
+  </ul>
+</div></section>
+<section class="band" id="old" hidden style="padding-top:0"><div class="in">
+  <h2>함께 본 영화</h2>
+  <ul class="past" id="past"></ul>
+</div></section>
+</main>
+<footer class="foot"><div class="in">
+  <p><b>필름잇다</b>경민IT고등학교 의료콘텐츠과 영상제작 기능반</p>
+  <ul><li><a href="../">홈</a></li><li><a href="../join/">신입생</a></li><li><a href="../crew/">재학생</a></li><li><a href="../guide/">제작 가이드</a></li><li><a href="../movie/">영화 보는 날</a></li></ul>
+</div></footer>
+<script src="/assets/sheet.js"></script>
+<script>
+{
+const {movies,today,when,esc}=FI,$=i=>document.getElementById(i),t=today();
+const info=m=>[m.director&&m.director+' 감독',m.year&&String(m.year).replace(/\D/g,'')+'년'].filter(Boolean).join(', ');
+const exam=m=>/입시/.test(m.kind);
+movies().then(a=>{
+ const n=a.find(m=>m.date>=t),old=a.filter(m=>m.date<t).reverse();
+ if(n){const p=[n.p1,n.p2,n.p3].filter(Boolean);
+  $('next').innerHTML=`<p class="m">${when(n.date)}${n.time?' '+esc(n.time):''}${exam(n)?', 입시 영화를 보는 날':''}</p><h2>${esc(n.title)}</h2>${info(n)?`<p class="d">${esc(info(n))}</p>`:''}${n.why?`<p class="y">${esc(n.why)}</p>`:''}${p.length?`<ol>${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}`;}
+ if(old.length){$('past').innerHTML=old.map(m=>`<li><span>${m.date.getFullYear()}. ${m.date.getMonth()+1}. ${m.date.getDate()}.</span><b>${esc(m.title)}</b><span>${esc(info(m))}</span></li>`).join('');$('old').hidden=false;}
+}).catch(()=>{});
+// 쓰던 소개 글은 이 기기에 남겨 둡니다
+const f=$('f'),K='filmitda-movie';
+try{Object.entries(JSON.parse(localStorage.getItem(K)||'{}')).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v})}catch{}
+f.addEventListener('input',()=>{$('said').textContent='';try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(new FormData(f))))}catch{}});
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData(f)),L=[`[영화 보는 날] 〈${d.title.trim()}〉`];
+ const i=[d.director&&d.director.trim()+' 감독',d.year&&d.year.trim()+'년',d.len&&d.len.trim()+'분',d.rate].filter(Boolean);
+ L.push(i.join(', '));if(d.why.trim())L.push('',d.why.trim());
+ const p=[d.p1,d.p2,d.p3].map(x=>x.trim()).filter(Boolean);if(p.length)L.push('','볼 포인트',...p.map((x,n)=>`${n+1}. ${x}`));
+ const s=L.join('\n');
+ try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+ $('said').textContent='복사했습니다. 단톡방에 붙여 넣으세요.';
+});
+}
+</script>
+</body>
+</html>
