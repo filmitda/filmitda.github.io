@@ -235,29 +235,30 @@
 
 <style>
 #apply{background:var(--orange)}
-.ap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 72px;margin-top:32px}
-.steps li{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;padding:18px 0;border-top:2px solid #000}
-.steps b{font:400 30px/1.1 var(--d);min-width:4.6em}
-.facts{border-top:2px solid #000}
-.facts div{padding:18px 0;border-bottom:1px solid #0006}
-.facts div:last-child{border:0}
-.facts dt{font-weight:700}
-@media(max-width:820px){.ap{grid-template-columns:1fr}.steps li{grid-template-columns:1fr}}
+#apply .btn{min-height:68px;padding-inline:36px;font-size:22px;margin-top:28px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);margin-top:clamp(44px,6vw,72px)}
+.steps li{border-top:4px solid #000;padding-top:18px}
+.steps b{display:block;font:400 30px/1.2 var(--d);margin-bottom:8px}
+.facts{margin:clamp(44px,6vw,72px) 0 0;border-top:2px solid #000}
+.facts div{display:grid;grid-template-columns:9em 1fr;gap:4px 24px;padding:20px 0;border-bottom:1px solid #0006}
+.facts dt{font-weight:700}.facts dd{margin:0}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.facts div{grid-template-columns:1fr}}
 </style>
 <section class="band" id="apply"><div class="in">
   <h2>의료콘텐츠과 학생이면 지원할 수 있습니다</h2>
-  <div class="ap">
-    <ol class="steps">
-      <li><b>신청서</b><span>어떤 영상을 좋아하는지, 무엇을 해 보고 싶은지 씁니다. 만든 작품이 없어도 됩니다.</span></li>
-      <li><b>면접</b><span>실력을 시험하는 자리가 아닙니다. 꾸준히 함께할 수 있는지 이야기합니다.</span></li>
-      <li><b>첫 촬영</b><span>합류하면 선배와 한 팀이 되어 장비부터 배웁니다.</span></li>
-    </ol>
-    <dl class="facts">
-      <div><dt>활동 시간</dt><dd>월요일부터 금요일, 오후 5시부터 8시. 시험 기간에는 쉬고, 방학에도 미리 공지한 날을 빼고 활동합니다. 학원 일정은 미리 말하면 조정합니다.</dd></div>
-      <div><dt>모집 시기</dt><dd>정해지면 이곳에 알립니다.</dd></div>
-      <div><dt>중학생이라면</dt><dd>경민IT고등학교 의료콘텐츠과에 입학하면 지원할 수 있습니다.</dd></div>
-    </dl>
-  </div>
+  <a class="btn" href="apply/">입부원서 쓰기</a>
+  <ol class="steps">
+    <li><b>입부원서</b>처음이어도, 만든 작품이 없어도 됩니다.</li>
+    <li><b>면접</b>실력보다 꾸준히 함께할 수 있는지를 봅니다.</li>
+    <li><b>첫 촬영</b>선배와 한 팀이 되어 장비부터 배웁니다.</li>
+  </ol>
+  <dl class="facts">
+    <div><dt>활동 시간</dt><dd>월요일부터 금요일, 오후 5시부터 8시</dd></div>
+    <div><dt>쉬는 날</dt><dd>시험 기간. 학원 일정은 미리 말하면 조정합니다.</dd></div>
+    <div><dt>방학</dt><dd>미리 공지한 날을 빼고 활동합니다.</dd></div>
+    <div><dt>모집 시기</dt><dd>정해지면 이곳에 알립니다.</dd></div>
+    <div><dt>중학생이라면</dt><dd>의료콘텐츠과에 입학하면 지원할 수 있습니다.</dd></div>
+  </dl>
 </div></section>
 </main>
 

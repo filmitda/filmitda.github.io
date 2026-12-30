@@ -40,7 +40,7 @@
 .next ol li{padding:12px 0;border-bottom:1px solid #0006}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:start}
 .two .l p{margin-top:16px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
 .form label{display:block;font-weight:700}.form .w{grid-column:1/-1}
 .form input,.form select,.form textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:2px solid #000;border-radius:0;background:#fff;font-weight:400;line-height:1.5}
 .form textarea{min-height:92px;resize:vertical}
@@ -48,8 +48,8 @@
 .said{align-self:center;font-weight:500}
 @media(max-width:560px){.form{grid-template-columns:1fr}}
 .qs{border-top:2px solid #000}
-.qs li{display:grid;grid-template-columns:5.6em 1fr;gap:4px 20px;padding:18px 0;border-bottom:1px solid #0003}
-.qs b{font:400 26px/1.25 var(--d)}
+.qs li{display:grid;grid-template-columns:6.4em 1fr;gap:4px 24px;padding:26px 0;border-bottom:1px solid #0003}
+.qs b{font-size:21px;line-height:1.5}
 @media(max-width:560px){.qs li{grid-template-columns:1fr}}
 .past{margin-top:28px;border-top:2px solid #000}
 .past li{display:grid;grid-template-columns:9em 1fr auto;gap:4px 20px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -69,8 +69,8 @@
 <section class="band"><div class="in two">
   <div class="l">
     <h2>내 차례가 오면</h2>
-    <p>칸을 채우고 버튼을 누르면 소개 글이 복사됩니다. 단톡방에 그대로 붙여 넣으세요.</p>
-    <p>어려운 영화가 아니어도 됩니다. 왜 좋아하는지 말할 수 있으면 충분합니다. 청소년 관람불가 영화는 고를 수 없으니 등급을 먼저 확인합니다.</p>
+    <p>칸을 채우면 단톡방에 올릴 소개 글이 만들어집니다.</p>
+    <p>어려운 영화가 아니어도 됩니다. 청소년 관람불가 영화만 빼고 고르세요.</p>
   </div>
   <form class="form" id="f">
     <label class="w">영화 제목<input name="title" required></label>
@@ -88,7 +88,7 @@
 <section class="stripe band"><div class="in two">
   <div class="l">
     <h2>볼 때 하나씩 맡습니다</h2>
-    <p>전부 보려고 하면 놓칩니다. 자기 파트의 질문 하나만 들고 봅니다. 볼 기회가 한 번 더 있으면 다른 질문으로 봅니다.</p>
+    <p>자기 파트의 질문 하나만 들고 봅니다.</p>
   </div>
   <ul class="qs">
     <li><b>연출</b><span>주인공이 원하는 것은 무엇이고, 언제 처음 알 수 있나요?</span></li>
@@ -101,7 +101,7 @@
 <section class="band"><div class="in two">
   <div class="l">
     <h2>입시 영화를 보는 날</h2>
-    <p>면접에서 묻는 방식으로 이야기합니다. 영화가 끝나면 메모 없이 한 사람씩 30초 안에 답합니다.</p>
+    <p>영화가 끝나면 메모 없이, 한 사람씩 30초 안에 답합니다.</p>
   </div>
   <ul class="qs">
     <li><b>한 문장</b><span>이 영화는 무엇에 관한 이야기인가요?</span></li>
