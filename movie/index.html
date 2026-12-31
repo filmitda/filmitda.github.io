@@ -40,13 +40,7 @@
 .next ol li{padding:12px 0;border-bottom:1px solid #0006}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:start}
 .two .l p{margin-top:16px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
-.form label{display:block;font-weight:700}.form .w{grid-column:1/-1}
-.form input,.form select,.form textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:2px solid #000;border-radius:0;background:#fff;font-weight:400;line-height:1.5}
-.form textarea{min-height:92px;resize:vertical}
-.form .btn{justify-self:start}
-.said{align-self:center;font-weight:500}
-@media(max-width:560px){.form{grid-template-columns:1fr}}
+.two .big{min-height:84px;font-size:clamp(22px,2.4vw,30px);align-self:center}
 .qs{border-top:2px solid #000}
 .qs li{display:grid;grid-template-columns:6.4em 1fr;gap:4px 24px;padding:26px 0;border-bottom:1px solid #0003}
 .qs b{font-size:21px;line-height:1.5}
@@ -69,21 +63,9 @@
 <section class="band"><div class="in two">
   <div class="l">
     <h2>내 차례가 오면</h2>
-    <p>칸을 채우면 단톡방에 올릴 소개 글이 만들어집니다.</p>
-    <p>어려운 영화가 아니어도 됩니다. 청소년 관람불가 영화만 빼고 고르세요.</p>
+    <p>좋아하는 영화를 신청하고, 단톡방에 올릴 소개 글도 만듭니다.</p>
   </div>
-  <form class="form" id="f">
-    <label class="w">영화 제목<input name="title" required></label>
-    <label>감독<input name="director"></label>
-    <label>개봉 연도<input name="year" inputmode="numeric"></label>
-    <label>상영 시간(분)<input name="len" inputmode="numeric"></label>
-    <label>관람 등급<select name="rate" required><option value="">고르세요</option><option>전체 관람가</option><option>12세 이상 관람가</option><option>15세 이상 관람가</option></select></label>
-    <label class="w">왜 골랐나요?<textarea name="why" placeholder="처음 봤을 때 어느 장면에서 마음이 움직였나요?"></textarea></label>
-    <label class="w">볼 포인트 1<input name="p1" placeholder="예: 주인공이 처음 거짓말하는 순간의 카메라 거리"></label>
-    <label class="w">볼 포인트 2<input name="p2"></label>
-    <label class="w">볼 포인트 3<input name="p3"></label>
-    <button class="btn o" type="submit">소개 글 복사하기</button><span class="said" id="said" role="status"></span>
-  </form>
+  <a class="btn o big" href="apply/">영화 신청하기</a>
 </div></section>
 <section class="stripe band"><div class="in two">
   <div class="l">
@@ -119,6 +101,7 @@
   <p><b>필름잇다</b>경민IT고등학교 의료콘텐츠과 영상제작 기능반</p>
   <ul><li><a href="../">홈</a></li><li><a href="../join/">신입생</a></li><li><a href="../crew/">재학생</a></li><li><a href="../guide/">제작 가이드</a></li><li><a href="../movie/">영화 보는 날</a></li></ul>
 </div></footer>
+<script src="/assets/url.js"></script>
 <script src="/assets/sheet.js"></script>
 <script>
 {
@@ -131,20 +114,6 @@ movies().then(a=>{
   $('next').innerHTML=`<p class="m">${when(n.date)}${n.time?' '+esc(n.time):''}${exam(n)?', 입시 영화를 보는 날':''}</p><h2>${esc(n.title)}</h2>${info(n)?`<p class="d">${esc(info(n))}</p>`:''}${n.why?`<p class="y">${esc(n.why)}</p>`:''}${p.length?`<ol>${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}`;}
  if(old.length){$('past').innerHTML=old.map(m=>`<li><span>${m.date.getFullYear()}. ${m.date.getMonth()+1}. ${m.date.getDate()}.</span><b>${esc(m.title)}</b><span>${esc(info(m))}</span></li>`).join('');$('old').hidden=false;}
 }).catch(()=>{});
-// 쓰던 소개 글은 이 기기에 남겨 둡니다
-const f=$('f'),K='filmitda-movie';
-try{Object.entries(JSON.parse(localStorage.getItem(K)||'{}')).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v})}catch{}
-f.addEventListener('input',()=>{$('said').textContent='';try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(new FormData(f))))}catch{}});
-f.addEventListener('submit',async e=>{
- e.preventDefault();
- const d=Object.fromEntries(new FormData(f)),L=[`[영화 보는 날] 〈${d.title.trim()}〉`];
- const i=[d.director&&d.director.trim()+' 감독',d.year&&d.year.trim()+'년',d.len&&d.len.trim()+'분',d.rate].filter(Boolean);
- L.push(i.join(', '));if(d.why.trim())L.push('',d.why.trim());
- const p=[d.p1,d.p2,d.p3].map(x=>x.trim()).filter(Boolean);if(p.length)L.push('','볼 포인트',...p.map((x,n)=>`${n+1}. ${x}`));
- const s=L.join('\n');
- try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
- $('said').textContent='복사했습니다. 단톡방에 붙여 넣으세요.';
-});
 }
 </script>
 </body>
