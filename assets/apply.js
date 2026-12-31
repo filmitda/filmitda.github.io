@@ -45,7 +45,7 @@ f.addEventListener('change',e=>{const x=e.target;if(x.name!=='done'||!x.checked)
 
 const MB=1048576,OK=/\.(jpe?g|png|heic|webp|gif|pdf|docx|pptx|hwpx?|txt|mp4|mov)$/i;
 function drawFiles(){$('fl').replaceChildren(...files.map((x,k)=>{const l=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent='빼기';b.setAttribute('aria-label',x.name+' 빼기');b.onclick=()=>{files.splice(k,1);drawFiles()};l.append(x.name,b);return l}))}
-$('files').addEventListener('change',e=>{let t='';for(const x of e.target.files){if(!OK.test(x.name))t=`${x.name} 파일은 받을 수 없는 형식입니다.`;else if(files.length>=3)t='파일은 3개까지 올릴 수 있습니다.';else if(files.reduce((a,y)=>a+y.size,x.size)>10*MB)t='파일을 모두 더해 10MB까지 올릴 수 있습니다. 큰 영상은 링크로 적어 주세요.';else files.push(x)}say(8,t);e.target.value='';drawFiles()});
+$('files').addEventListener('change',e=>{let t='';for(const x of e.target.files){if(!OK.test(x.name))t=`${x.name} 파일은 받을 수 없는 형식입니다.`;else if(files.length>=2)t='파일은 2개까지 올릴 수 있습니다.';else if(files.reduce((a,y)=>a+y.size,x.size)>7*MB)t='파일을 모두 더해 7MB까지 올릴 수 있습니다. 큰 영상은 링크로 적어 주세요.';else files.push(x)}say(8,t);e.target.value='';drawFiles()});
 
 function sum(){
  const R=[[1,'나',`${val('name')}, ${val('grade')}학년${val('cls')?` ${val('cls')}반`:''}${val('no')?` ${val('no')}번`:''}\n${val('tel')}\n${val('mail')}`],[2,'오고 싶은 이유',val('why')],[3,`하고 싶은 파트: ${val('p1')}${val('p2')?`, 2순위 ${val('p2')}`:''}`,val('p1why')],[4,'해 본 것',done().join(', ')+(val('doneText')?'\n'+val('doneText'):'')],[5,`좋아하는 작품: ${val('fav')}`,val('favWhy')],[6,'만들어 보고 싶은 것',val('make')],[7,'평일 오후 5시부터 8시',DAYS.map(d=>`${d} ${val('d'+d)}`).join(', ')+(val('busy')?'\n'+val('busy'):'')],[8,'보여 줄 작품',[val('links'),...files.map(x=>x.name)].filter(Boolean).join('\n')||'없음']];
@@ -61,10 +61,12 @@ f.addEventListener('submit',async e=>{
  try{
   const d={id,site:val('site'),agree:true,done:done(),days:Object.fromEntries(DAYS.map(d=>[d,val('d'+d)])),files:await Promise.all(files.map(b64))};
   for(const n of['name','grade','cls','no','tel','mail','why','p1','p1why','p2','doneText','fav','favWhy','make','busy','links'])d[n]=val(n);
+  // 출력용 PDF를 맨 앞에 붙입니다. 만들지 못해도 원서는 냅니다
+  let pdf=null;try{pdf=await applyPdf(d,files.map(x=>x.name));d.files.unshift(await b64(pdf))}catch(x){console.error(x)}
   const r=await(await fetch(APPLY_URL,{method:'POST',body:JSON.stringify(d)})).json();
   if(!r.ok)throw Object.assign(new Error,{msg:r.msg});
   try{sessionStorage.removeItem(KEY)}catch{}
-  f.reset();files=[];if(r.lost?.length){$('lost').hidden=false;$('lost').textContent=`원서는 받았지만 파일을 저장하지 못했습니다: ${r.lost.join(', ')}. 면접 때 직접 보여 주세요.`}
+  f.reset();files=[];drawFiles();r.lost=(r.lost||[]).filter(n=>n!==pdf?.name);if(r.lost.length){$('lost').hidden=false;$('lost').textContent=`원서는 받았지만 파일을 저장하지 못했습니다: ${r.lost.join(', ')}. 면접 때 직접 보여 주세요.`}
   show(DONE);
  }catch(x){say(LAST,x.msg||'보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 쓴 내용은 그대로 있습니다.')}
  busy=false;B.disabled=false;B.textContent='원서 내기'});
