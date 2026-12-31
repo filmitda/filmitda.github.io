@@ -1,6 +1,6 @@
 // 입부원서 화면. 받는 주소는 script/apply.gs 를 웹 앱으로 배포한 뒤 나오는 https://script.google.com/…/exec 입니다.
 // 비어 있으면 화면은 둘러볼 수 있지만 원서는 나가지 않습니다.
-const APPLY_URL='';
+const APPLY_URL='https://script.google.com/macros/s/AKfycbwrJxa9JcURl5XNqxrjhmo7AqqWVVRPUsWKtgu5fK2DMR4Zn-kiD-9qOxZ3NjL8eyNKZw/exec';
 {
 const f=document.getElementById('f'),$=i=>document.getElementById(i),S=[...f.querySelectorAll('.st')],E=f.elements,LAST=S.length-2,DONE=S.length-1,DAYS=[...'월화수목금'],KEY='filmitda-apply';
 let at=0,files=[],open=null,busy=false,fix=false,id=(crypto.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2));
