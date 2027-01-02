@@ -22,7 +22,7 @@
   <nav aria-label="주 메뉴"><a href="../join/" aria-current="page">신입생</a><a href="../guide/">제작 가이드</a><a href="../movie/">영화 보는 날</a><a class="door" href="../crew/">재학생</a></nav>
 </div></header>
 <style>.sub{background:var(--sky)}.sub .in{display:flex;gap:4px 24px;overflow-x:auto;scrollbar-width:none}.sub a{flex:none;white-space:nowrap;text-decoration:none;font-weight:500;padding-block:11px}.sub a:hover{text-decoration:underline;text-underline-offset:5px}</style>
-<nav class="sub" aria-label="신입생 페이지 안에서 이동"><div class="in"><a href="#works">작품</a><a href="#perks">하면 좋은 점</a><a href="#vlog">유튜버 카메라</a><a href="#parts">하는 일</a><a href="#teacher">지도교사</a><a href="#apply">지원</a></div></nav>
+<nav class="sub" aria-label="신입생 페이지 안에서 이동"><div class="in"><a href="#works">작품</a><a href="#year">2026년</a><a href="#perks">하면 좋은 점</a><a href="#vlog">유튜버 카메라</a><a href="#parts">하는 일</a><a href="#teacher">지도교사</a><a href="#apply">지원</a></div></nav>
 <main id="v-home"><span id="main"></span>
 
 <style>
@@ -61,6 +61,7 @@
 .stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(12px,1.6vw,22px);margin-top:36px}
 .stills a{text-decoration:none}
 .stills img{aspect-ratio:16/9;object-fit:cover}
+.ph{display:grid;place-items:center;aspect-ratio:16/9;padding:12px;background:var(--sky);font:400 clamp(28px,4vw,52px)/1.15 var(--d);text-align:center}
 .stills b{display:block;font:400 23px/1.25 var(--d);margin-top:12px}
 .stills p{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:16px;margin-top:2px}
 .stills a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
@@ -82,6 +83,24 @@
     </div>
   </div>
   <div class="stills" id="stills"></div>
+</div></section>
+
+<style>
+#year{padding-top:0}
+.yr{margin-top:36px;border-top:2px solid #000}
+.yr li{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,7fr);gap:4px 36px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.yr b{font:400 clamp(40px,5.4vw,68px)/1.1 var(--d)}
+.yr strong{display:block;font-size:20px}
+@media(max-width:620px){.yr li{grid-template-columns:1fr}}
+</style>
+<section class="band" id="year"><div class="in">
+  <h2>2026년에 한 일</h2>
+  <ul class="yr">
+    <li><b>10편</b><p><strong>대회에서 상을 받았습니다</strong>전국기능경기대회 금상, 경기교육가족 영상공모전 최우수상을 비롯해 다섯 대회에서 받았습니다.</p></li>
+    <li><b>13편</b><p><strong>학과체험 영상을 만들었습니다</strong>학과체험에 온 중학생들의 하루를 찍고 편집했습니다.</p></li>
+    <li><b>4일</b><p><strong>여름 영상캠프를 했습니다</strong>졸업생 선배 두 분이 와서 가르쳤습니다.</p></li>
+    <li><b>2주</b><p><strong>색보정 특강을 들었습니다</strong>다빈치 리졸브로 영상의 색을 다듬는 법을 배웠습니다.</p></li>
+  </ul>
 </div></section>
 
 <style>
@@ -268,7 +287,7 @@
 .dh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;padding-block:14px clamp(56px,8vw,104px);align-items:start}
 .dh.po{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .dh h1{font-size:clamp(36px,4.8vw,60px)}
-.dh .r{margin-top:14px}.see{margin-top:20px}
+.dh .r{margin-top:14px}.dh .aw{white-space:nowrap}.see{margin-top:20px}
 .cr{margin-top:30px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 26px;border-top:2px solid #000;padding-top:12px}
 .cr dt{color:var(--soft);padding:9px 0}
 .cr dd{display:flex;flex-wrap:wrap;gap:0 18px}
@@ -285,13 +304,14 @@
 <script src="/assets/works.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i),A=/금상|은상|특선|장려상/;
+const $=i=>document.getElementById(i),A=/최우수상|금상|은상|동메달|특선|장려상/;
+const pic=w=>w.img?`<img src="/img/${w.img}.jpg" alt="〈${w.t}〉의 한 장면" width="1300" height="731">`:`<span class="ph" aria-hidden="true">${w.t}</span>`;
 const P=[...new Set(WORKS.flatMap(w=>w.cr.flatMap(c=>c.slice(1))))];
 const row=(w,x)=>`<a href="#w-${w.id}"><b>${w.t}</b><span>${x||w.k}</span><span${A.test(w.r)?' class="aw"':''}>${w.r}${A.test(w.r)?' 수상':''}</span></a>`;
-$('stills').innerHTML=WORKS.filter(w=>!w.top).map(w=>`<a href="#w-${w.id}"><img src="/img/${w.img}.jpg" alt="〈${w.t}〉의 한 장면" width="1300" height="731"><b>${w.t}</b><p>${w.k}${A.test(w.r)?` <span class="aw">${w.r} 수상</span>`:''}</p></a>`).join('');
+$('stills').innerHTML=WORKS.filter(w=>!w.top).map(w=>`<a href="#w-${w.id}">${pic(w)}<b>${w.t}</b><p>${w.k}${A.test(w.r)?` <span class="aw">${w.r} 수상</span>`:''}</p></a>`).join('');
 
 const work=w=>`<a class="back" href="#works">전체 작품으로</a><div class="dh${w.po?' po':''}">
- <img src="/img/${w.img}.jpg" alt="〈${w.t}〉의 한 장면">
+ ${pic(w)}
  <div><h1>${w.t}</h1><p class="r">${w.k}${w.len?', '+w.len:''}<br>${w.c} ${A.test(w.r)?`<span class="aw">${w.r} 수상</span>`:w.r}</p>${w.v?`<a class="btn o see" href="${w.v}">영상 보기</a>`:''}
  ${w.cr.length?`<dl class="cr">${w.cr.map(c=>`<dt>${c[0]}</dt><dd>${c.slice(1).map(n=>`<a href="#p-${P.indexOf(n)+1}">${n}</a>`).join('')}</dd>`).join('')}</dl><p class="note">이름을 누르면 그 사람이 참여한 다른 작품이 나옵니다.</p>`:'<p class="note">크레딧을 모으는 중입니다.</p>'}
  </div></div>`;
